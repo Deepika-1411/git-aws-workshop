@@ -1,1 +1,335 @@
-git
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookVerse - Landing Page</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f8f5f0;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    /* Navbar */
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      background:rgba(255,255,255,0.9);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    nav h1{
+      color:#6b3e26;
+      font-size:2rem;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#333;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#c57b57;
+    }
+
+    /* Hero Section */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:120px 8% 50px;
+      gap:40px;
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h2{
+      font-size:4rem;
+      line-height:1.2;
+      color:#3b2a1e;
+    }
+
+    .hero-text span{
+      color:#c57b57;
+    }
+
+    .hero-text p{
+      margin-top:20px;
+      font-size:1.1rem;
+      color:#555;
+      line-height:1.8;
+      max-width:550px;
+    }
+
+    .buttons{
+      margin-top:30px;
+      display:flex;
+      gap:20px;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border:none;
+      border-radius:40px;
+      cursor:pointer;
+      font-size:1rem;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .primary{
+      background:#c57b57;
+      color:white;
+      box-shadow:0 5px 15px rgba(197,123,87,0.4);
+    }
+
+    .primary:hover{
+      transform:translateY(-3px);
+      background:#ad6545;
+    }
+
+    .secondary{
+      background:white;
+      border:2px solid #c57b57;
+      color:#c57b57;
+    }
+
+    .secondary:hover{
+      background:#c57b57;
+      color:white;
+    }
+
+    /* Hero Image */
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .book-card{
+      width:350px;
+      height:480px;
+      background:linear-gradient(135deg,#8b5e3c,#d7a86e);
+      border-radius:25px;
+      position:relative;
+      box-shadow:0 20px 40px rgba(0,0,0,0.25);
+      overflow:hidden;
+      transform:rotate(-5deg);
+    }
+
+    .book-card::before{
+      content:"BOOK";
+      position:absolute;
+      top:40px;
+      left:30px;
+      font-size:4rem;
+      font-weight:700;
+      color:rgba(255,255,255,0.15);
+    }
+
+    .book-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      opacity:0.9;
+    }
+
+    /* Features */
+    .features{
+      padding:80px 8%;
+      text-align:center;
+    }
+
+    .features h2{
+      font-size:2.8rem;
+      margin-bottom:15px;
+      color:#3b2a1e;
+    }
+
+    .features p{
+      color:#666;
+      margin-bottom:50px;
+    }
+
+    .feature-boxes{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .box{
+      background:white;
+      padding:35px 25px;
+      border-radius:20px;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .box:hover{
+      transform:translateY(-10px);
+    }
+
+    .box h3{
+      margin:20px 0 10px;
+      color:#6b3e26;
+    }
+
+    .icon{
+      font-size:3rem;
+    }
+
+    /* Footer */
+    footer{
+      background:#3b2a1e;
+      color:white;
+      text-align:center;
+      padding:25px;
+      margin-top:50px;
+    }
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-text p{
+        margin:auto;
+        margin-top:20px;
+      }
+
+      .buttons{
+        justify-content:center;
+      }
+
+      .hero-text h2{
+        font-size:3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>BookVerse</h1>
+
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Library</a></li>
+      <li><a href="#">Categories</a></li>
+      <li><a href="#">Reviews</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+
+    <div class="hero-text">
+      <h2>
+        Discover the <span>Magic</span> <br>
+        Hidden in Books
+      </h2>
+
+      <p>
+        Dive into thousands of inspiring stories, educational resources,
+        and timeless classics. Reading opens doors to imagination,
+        creativity, and endless knowledge.
+      </p>
+
+      <div class="buttons">
+        <button class="btn primary">Explore Books</button>
+        <button class="btn secondary">Read More</button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="book-card">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1000&auto=format&fit=crop" alt="Books">
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+
+    <h2>Why Readers Love Us</h2>
+    <p>Your perfect online destination for books and learning.</p>
+
+    <div class="feature-boxes">
+
+      <div class="box">
+        <div class="icon">📚</div>
+        <h3>Huge Collection</h3>
+        <p>
+          Access a wide range of fiction, non-fiction,
+          educational, and motivational books.
+        </p>
+      </div>
+
+      <div class="box">
+        <div class="icon">✨</div>
+        <h3>Best Authors</h3>
+        <p>
+          Discover books from world-famous writers
+          and emerging storytellers.
+        </p>
+      </div>
+
+      <div class="box">
+        <div class="icon">🌍</div>
+        <h3>Read Anywhere</h3>
+        <p>
+          Enjoy your favorite books anytime and anywhere
+          on any device.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 BookVerse | Designed with ❤️ using HTML & CSS</p>
+  </footer>
+
+</body>
+</html>
